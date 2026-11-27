@@ -1,0 +1,38 @@
+[1/6] Piloto y método de Welch ...
+[2/6] Número de réplicas ...
+[3/6] Corrida final: 30 réplicas ...
+[4/6] Puntos A y B ...
+[5/6] Punto C: escenarios ...
+[6/6] Punto D y E ...
+
+E[S]=3.600 min  E[A]=4.650 min  rho teórico=0.7742
+Calentamiento detectado=110, con margen k0=220 usuarios (T0=1023 min), meseta Welch=15.96 min, R=30
+
+A. Por cajero:
+    cajero         n      S      Wq       W   util
+0       1  2719.233  3.615  14.897  18.512  0.771
+1       2  2718.900  3.587  15.604  19.191  0.765
+2       3  2741.100  3.602  15.405  19.007  0.774
+
+ANOVA: {'S': 0.516, 'Wq': 0.688, 'W': 0.715, 'util': 0.389}
+
+B. Por tipo (promedio por cajero y réplica):
+         tipo  prom_por_cajero      h     pct  total_3_cajeros  por_hora_cajero  por_hora_teorico  L_tipo_cajero  L_tipo_total      Wq       W
+0     Rápido          678.478  6.305  24.885         2035.433            3.193             3.226          0.925         2.776  16.359  17.362
+1     Normal          545.111  5.380  19.994         1635.333            2.565             2.581          0.828         2.484  16.327  19.312
+2      Lento          751.111  5.091  27.549         2253.333            3.535             3.548          1.123         3.370  15.049  19.036
+3  Muy lento          751.711  5.620  27.571         2255.133            3.537             3.548          1.173         3.519  13.854  19.862
+
+C. Escenarios:
+   escenario      Wq   Wq_h  p_wq10   util  util_max  cumple_todo
+0        S0  15.325  0.603   0.470  0.770     0.794        False
+1        S1   6.245  0.178   0.226  0.578     0.598        False
+2        S2   3.907  0.089   0.140  0.462     0.482        False
+3        S3   3.895  0.222   0.130  0.770     0.770        False
+4        S4   0.706  0.042   0.006  0.578     0.578         True
+
+Verificación: [('Ejemplo manual (3 usuarios, servicio 3 min)', True), ('Invariantes FIFO (sin esperas negativas, salidas ordenadas, salida-inicio=servicio)', True), ('Motor de eventos = recursión de Lindley (c=1)', True), ('Motor de eventos = cola de c servidores (c=3)', True), ('Reproducibilidad con la misma semilla', True)]
+Calibración: {'n': 1000000, 'prop_sim': [0.250302, 0.20001, 0.275345, 0.274343], 'prop_teo': [0.25, 0.2, 0.275, 0.275], 'E_S_sim': 3.5991653588813346, 'E_S_teo': 3.6000000000000005, 'E_A_sim': 4.652902664144659, 'E_A_teo': 4.65}
+Validación M/M/1: [(0.3, np.float64(1.55), 1.54), (0.5, np.float64(3.59), 3.6), (0.7, np.float64(8.44), 8.4), (0.774, np.float64(12.32), 12.34), (0.85, np.float64(20.72), 20.4)]
+Validación M/M/c: [(3, np.float64(3.21), 3.22), (4, np.float64(0.57), 0.56), (5, np.float64(0.14), 0.14)]
+Antes/después: {'Wq': {'antes': 15.236, 'despues': 15.302}, 'W': {'antes': 18.836, 'despues': 18.903}, 'p_espera': {'antes': 0.791, 'despues': 0.791}, 'p_wq10': {'antes': 0.468, 'despues': 0.469}, 'util': {'antes': 0.771, 'despues': 0.77}, 'Lq': {'antes': 3.268, 'despues': 3.28}}

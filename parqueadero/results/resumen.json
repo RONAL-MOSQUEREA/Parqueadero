@@ -1,0 +1,169 @@
+{
+  "semilla": 20261125,
+  "E_S": 3.6000000000000005,
+  "E_A": 4.65,
+  "rho_teorico": 0.7741935483870969,
+  "n_clientes": 3000,
+  "k0": 220,
+  "k0_detectado": 110,
+  "margen": 2.0,
+  "t0_min": 1023.0000000000001,
+  "meseta_welch": 15.956717369504364,
+  "piloto": 100,
+  "n_series_welch": 300,
+  "tol": 0.1,
+  "ventana_welch": 100,
+  "R0": 10,
+  "Wq_piloto": 15.017583034106602,
+  "h0_piloto": 1.16174565592658,
+  "R_calculado": 24,
+  "R": 30,
+  "anova": {
+    "S": {
+      "F": 0.6672765336781049,
+      "p": 0.5157101638958808
+    },
+    "Wq": {
+      "F": 0.37578448687167787,
+      "p": 0.687859535453595
+    },
+    "W": {
+      "F": 0.33730787945946317,
+      "p": 0.7146182293708581
+    },
+    "util": {
+      "F": 0.9547808458254476,
+      "p": 0.38889206000822907
+    }
+  },
+  "cajero_min_S": 2,
+  "cajero_max_S": 1,
+  "cajero_min_W": 1,
+  "cajero_max_W": 2,
+  "horas_ventana": 199.42907471571388,
+  "verificacion": [
+    {
+      "prueba": "Ejemplo manual (3 usuarios, servicio 3 min)",
+      "ok": true,
+      "detalle": "inicio=[0.0, 3.0, 6.0], salida=[3.0, 6.0, 9.0]"
+    },
+    {
+      "prueba": "Invariantes FIFO (sin esperas negativas, salidas ordenadas, salida-inicio=servicio)",
+      "ok": true,
+      "detalle": "5000 usuarios"
+    },
+    {
+      "prueba": "Motor de eventos = recursión de Lindley (c=1)",
+      "ok": true,
+      "detalle": "dif. máx=0.00e+00"
+    },
+    {
+      "prueba": "Motor de eventos = cola de c servidores (c=3)",
+      "ok": true,
+      "detalle": "dif. máx=0.00e+00"
+    },
+    {
+      "prueba": "Reproducibilidad con la misma semilla",
+      "ok": true,
+      "detalle": "100 llegadas idénticas"
+    }
+  ],
+  "calibracion": {
+    "n": 1000000,
+    "prop_sim": [
+      0.250302,
+      0.20001,
+      0.275345,
+      0.274343
+    ],
+    "prop_teo": [
+      0.25,
+      0.2,
+      0.275,
+      0.275
+    ],
+    "E_S_sim": 3.5991653588813346,
+    "E_S_teo": 3.6000000000000005,
+    "E_A_sim": 4.652902664144659,
+    "E_A_teo": 4.65
+  },
+  "validacion_mm1": [
+    {
+      "rho": 0.3,
+      "wq_sim": 1.5462958786812517,
+      "wq_h": 0.026478537349586186,
+      "wq_teo": 1.542857142857143
+    },
+    {
+      "rho": 0.5,
+      "wq_sim": 3.592689047423747,
+      "wq_h": 0.06615890076691033,
+      "wq_teo": 3.6
+    },
+    {
+      "rho": 0.7,
+      "wq_sim": 8.441165978782651,
+      "wq_h": 0.22672283121252618,
+      "wq_teo": 8.399999999999999
+    },
+    {
+      "rho": 0.7741935483870969,
+      "wq_sim": 12.319011131243,
+      "wq_h": 0.3711367338534561,
+      "wq_teo": 12.342857142857152
+    },
+    {
+      "rho": 0.85,
+      "wq_sim": 20.72384029473342,
+      "wq_h": 0.9346369628012745,
+      "wq_teo": 20.400000000000006
+    }
+  ],
+  "validacion_mmc": [
+    {
+      "c": 3,
+      "wq_sim": 3.2104313091748007,
+      "wq_h": 0.12445484791677074,
+      "wq_teo": 3.2189038851278493
+    },
+    {
+      "c": 4,
+      "wq_sim": 0.5678715523699265,
+      "wq_h": 0.022178153742417467,
+      "wq_teo": 0.5641441381931727
+    },
+    {
+      "c": 5,
+      "wq_sim": 0.13980699182809297,
+      "wq_h": 0.0065867281813291245,
+      "wq_teo": 0.1363460780207574
+    }
+  ],
+  "antes_despues": {
+    "Wq": {
+      "antes": 15.23624465919841,
+      "despues": 15.302084294185862
+    },
+    "W": {
+      "antes": 18.836483998329637,
+      "despues": 18.90341464049959
+    },
+    "p_espera": {
+      "antes": 0.7905882880767913,
+      "despues": 0.7911927126911337
+    },
+    "p_wq10": {
+      "antes": 0.4682342882906646,
+      "despues": 0.46910017947202526
+    },
+    "util": {
+      "antes": 0.7705217265013438,
+      "despues": 0.7701021842253144
+    },
+    "Lq": {
+      "antes": 3.267663820106903,
+      "despues": 3.279576327739163
+    }
+  },
+  "primer_dia_Wq": 14.316760733858944
+}
